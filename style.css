@@ -1,17 +1,27 @@
 /* global colors */
-/* #60c5d7 */
 .root {
-    -q-accent-color: #50bbf0;
-    -q-accent-color-2: #76d760;
-    -q-accent-color-3: #fb9494;
+    /* window & surfaces */
+    -q-window-color: #d5d0c3;                       /* QWindow cream/grey background */
+    -q-recessed-color: derive(-q-window-color, -6%); /* recessed container wells */
+    -q-surface-color: derive(-q-window-color, 14%); /* cards & settings sections */
+    -q-input-color: derive(-q-window-color, 30%);   /* textboxes & listviews */
+
+    /* accents */
+    -q-accent-color: #50bbf0;                       /* primary blue */
+    -q-accent-color-2: #76d760;                     /* main menu / confirm green */
+    -q-accent-color-3: #fb9494;                     /* danger / close red */
+    -q-compact-color: #b3b1ac;                      /* compact / secondary grey */
+    -q-banner-color: derive(-q-accent-color, -20%); /* toolbar & section banners */
+
+    /* text & borders */
+    -q-text-color: #222222;
+    -q-light-text-color: #eeeeee;                   /* toolbar & banner text */
+    -q-border-color: #111111;
+    -q-toggled-border-color: #000000;
+
+    /* animations (used by QAnimations) */
     -q-reject-click-bg: #cd4d4d;
     -q-reject-click-border: #780202;
-    -q-border-color: #111111;
-    -q-toggled-border-color: black;
-    -q-text-color: #222222;
-    -q-toolbar-text-color: #DDDDDD;
-    -q-window-color: #d5d0c3;
-    -q-toolbar-color: rgb(57, 24, 0);
 }
 
 .main-window {
@@ -175,6 +185,84 @@
     -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.5), 10, 0, 0, -1);
 }
 
+/* danger QButton */
+.q-button-danger {
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-background-insets: 0.5px;
+    -fx-background-color: -q-accent-color-3;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 10, 0, 0, 5);
+}
+.q-button-danger:hover {
+    -fx-background-color: derive(-q-accent-color-3, 18%);
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 10, 0, 0, 5);
+}
+.q-button-danger:pressed {
+    -fx-background-color: derive(-q-accent-color-3, -30%);
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.5), 20, 0, 0, -1);
+}
+.q-button-danger:toggled {
+    -fx-background-color: derive(-q-accent-color-3, -30%);
+    -fx-border-color: -q-toggled-border-color;
+    -fx-text-fill: -q-toggled-border-color;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.5), 15, 0, 0, -1);
+}
+.q-button-danger:toggled:hover {
+    -fx-background-color: derive(-q-accent-color-3, -25%);
+    -fx-cursor: hand;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.5), 15, 0, 0, -1);
+}
+.q-button-danger:toggled:pressed {
+    -fx-background-color: derive(-q-accent-color-3, -35%);
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.5), 20, 0, 0, -1);
+}
+
+/* compact QButton */
+.q-button-compact {
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0.5px;
+    -fx-background-color: -q-compact-color;
+    -fx-padding: 5px 16px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 4, 0, 0, 2);
+}
+.q-button-compact:hover {
+    -fx-background-color: derive(-q-compact-color, 14%);
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 4, 0, 0, 2);
+}
+.q-button-compact:pressed {
+    -fx-background-color: derive(-q-compact-color, -20%);
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.45), 14, 0, 0, -1);
+}
+.q-button-compact:toggled {
+    -fx-background-color: derive(-q-compact-color, -18%);
+    -fx-border-color: -q-toggled-border-color;
+    -fx-text-fill: -q-toggled-border-color;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.4), 12, 0, 0, -1);
+}
+.q-button-compact:toggled:hover {
+    -fx-background-color: derive(-q-compact-color, -12%);
+    -fx-cursor: hand;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.4), 12, 0, 0, -1);
+}
+.q-button-compact:toggled:pressed {
+    -fx-background-color: derive(-q-compact-color, -25%);
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.45), 14, 0, 0, -1);
+}
+
 /* default QDropDownMenu */
 .q-dropdown-menu-default {
     -fx-border-color: -q-border-color;
@@ -282,17 +370,24 @@
 
 /* QToolBar (inner class of QWindow) */
 .q-toolbar {
-    -fx-background-color: derive(-q-accent-color, -20%);
+    -fx-background-color: -q-banner-color;
     -fx-background-radius: 16px 16px 0 0;
     -fx-padding: 10px 10px 10px 20px;
     -fx-border-color: -q-border-color;
     -fx-border-width: 0 0 1px 0;
 }
 .q-toolbar-title {
-    -fx-text-fill: -q-toolbar-text-color;
+    -fx-text-fill: -q-light-text-color;
     -fx-font-weight: bold;
     -fx-font-size: 32px;
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 1), 5, 0, 0, 2);
+}
+.q-toolbar-subtitle {
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 2px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.75), 2, 0, 0, 1);
 }
 .q-toolbar-button-box {
     -fx-background-color: -q-window-color;
@@ -305,10 +400,30 @@
     -fx-spacing: 2px;
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 5, 0, 0, 2);
 }
+.q-toolbar-menu {
+    -fx-background-color: -q-window-color;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0.5px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-padding: 6px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 10, 0, 0, 4);
+}
+.q-toolbar-menu-item {
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 16px;
+    -fx-background-radius: 6px;
+}
+.q-toolbar-menu-item:disabled {
+    -fx-opacity: 0.45;
+}
 
 /* default QTextBox */
 .q-textbox-default {
-    -fx-background-color: derive(-q-window-color, 30%);
+    -fx-background-color: -q-input-color;
     -fx-background-radius: 10px;
     -fx-background-insets: 0.5px;
     -fx-border-color: -q-border-color;
@@ -332,4 +447,134 @@
     -fx-border-width: 2px;
     -fx-border-insets: -0.5px;
     -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 1);
+}
+
+/* QSettingsWindow */
+.q-settings-frame-bg {
+    -fx-background-color: -q-recessed-color;
+    -fx-background-radius: 12px;
+    -fx-background-insets: 1px;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.2), 8, 0, 0, 2);
+}
+.q-settings-frame-border {
+    -fx-background-color: transparent;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+}
+.q-settings-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+.q-settings-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.q-settings-banner {
+    -fx-background-color: -q-banner-color;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 1px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 18px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.28), 6, 0, 0, 2);
+}
+.q-settings-banner-title {
+    -fx-text-fill: -q-light-text-color;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.85), 3, 0, 0, 1.5);
+}
+.q-settings-section {
+    -fx-background-color: -q-surface-color;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 1px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-padding: 16px 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.22), 6, 0, 0, 2);
+}
+.q-settings-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+}
+.q-settings-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+}
+
+/* default QListView */
+.q-listview-default {
+    -fx-background-color: -q-input-color;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 0.5px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-padding: 6px;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.25), 8, 0, 0, 2);
+}
+.q-listview-default:focused {
+    -fx-border-color: derive(-q-accent-color, -25%);
+    -fx-border-width: 2px;
+    -fx-border-insets: -0.5px;
+}
+.q-listview-default .virtual-flow .corner {
+    -fx-background-color: transparent;
+}
+.q-listview-default .list-cell,
+.q-listview-default .list-cell:empty {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 10px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+}
+.q-listview-default .list-cell:filled:odd {
+    -fx-background-color: rgba(0, 0, 0, 0.045);
+}
+.q-listview-default .list-cell:filled:hover {
+    -fx-background-color: derive(-q-accent-color, 35%);
+    -fx-cursor: hand;
+}
+.q-listview-default .list-cell:filled:selected {
+    -fx-background-color: -q-accent-color;
+    -fx-text-fill: -q-toggled-border-color;
+}
+.q-listview-default .list-cell:filled:selected:hover {
+    -fx-background-color: derive(-q-accent-color, 15%);
+    -fx-cursor: hand;
+}
+.q-listview-default:disabled {
+    -fx-opacity: 0.5;
+}
+.q-listview-default:non-selectable:focused {
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-insets: 0px;
+}
+.q-listview-default:non-selectable .list-cell:filled:hover {
+    -fx-background-color: transparent;
+    -fx-cursor: default;
+}
+.q-listview-default:non-selectable .list-cell:filled:odd:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.045);
+    -fx-cursor: default;
+}
+.q-listview-default:non-selectable .list-cell:filled:selected,
+.q-listview-default:non-selectable .list-cell:filled:selected:hover {
+    -fx-background-color: transparent;
+    -fx-text-fill: -q-text-color;
+    -fx-cursor: default;
+}
+
+/* QStatusTicker */
+.q-status-ticker-line {
+    -fx-text-fill: -q-text-color;
 }
