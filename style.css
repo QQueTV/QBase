@@ -24,6 +24,21 @@
     -q-reject-click-border: #780202;
 }
 
+/* seasonal theme overrides (applied automatically by QTheme based on date) */
+.root.q-theme-valentines {
+    -q-accent-color: #f078b0;                       /* primary pink */
+    -q-accent-color-2: #b584f0;                     /* main menu / confirm purple */
+    -q-accent-color-3: #e86b82;                     /* danger / close rose */
+    -q-banner-color: derive(-q-accent-color, -20%); /* toolbar & section banners */
+}
+
+.root.q-theme-christmas {
+    -q-accent-color: #e25858;                       /* primary festive red */
+    -q-accent-color-2: #5cc96e;                     /* main menu / confirm holly green */
+    -q-accent-color-3: #f28b82;                     /* danger / close light red */
+    -q-banner-color: derive(-q-accent-color, -20%); /* toolbar & section banners */
+}
+
 .main-window {
     -fx-background-color: -q-window-color;
     -fx-background-radius: 20px;
