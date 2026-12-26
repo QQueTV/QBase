@@ -379,17 +379,21 @@
 }
 .scroll-bar .track {
     -fx-background-color: derive(-q-accent-color, 15%);
-    -fx-background-radius: 8px;
-    -fx-border-width: 1px;
-    -fx-border-radius: 8px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 1px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.22), 4, 0, 0, 1);
 }
 .scroll-bar .thumb {
     -fx-background-color: derive(-q-border-color, 20%);
-    -fx-background-radius: 8px;
-    -fx-background-insets: 0.5px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-insets: 2px;
+    -fx-border-insets: 1.5px;
     -fx-border-color: -q-border-color;
-    -fx-border-width: 1px; 
-    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
     -fx-pref-width: 5px;
 }
 .scroll-bar .thumb:hover {
@@ -486,28 +490,33 @@
     -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 1);
 }
 
-/* QSettingsWindow */
-.q-settings-frame-bg {
+/* QContentBox */
+.q-content-box-bg {
     -fx-background-color: -q-recessed-color;
     -fx-background-radius: 12px;
     -fx-background-insets: 1px;
     -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.2), 8, 0, 0, 2);
 }
-.q-settings-frame-border {
+.q-content-box-border {
     -fx-background-color: transparent;
     -fx-border-color: -q-border-color;
     -fx-border-width: 1.5px;
     -fx-border-radius: 12px;
 }
-.q-settings-scroll {
+.q-content-box-scroll {
     -fx-background: transparent;
     -fx-background-color: transparent;
     -fx-border-color: transparent;
     -fx-padding: 0;
 }
-.q-settings-scroll > .viewport {
+.q-content-box-scroll > .viewport {
     -fx-background-color: transparent;
 }
+.q-content-box-scroll .scroll-bar:vertical {
+    -fx-pref-width: 24px;
+}
+
+/* QSettingsWindow */
 .q-settings-banner {
     -fx-background-color: -q-banner-color;
     -fx-background-radius: 10px;
