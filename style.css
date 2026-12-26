@@ -48,6 +48,28 @@
     -fx-border-width: 3px;
     -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.5), 20, 0, 0, -1);
 }
+.main-window.q-window-snapped {
+    -fx-background-radius: 0px;
+    -fx-border-radius: 0px;
+    -fx-background-insets: 0px;
+}
+.main-window.q-window-snapped .q-toolbar {
+    -fx-background-radius: 0px;
+}
+
+/* QWindow snap preview overlay */
+.q-snap-preview-fill {
+    -fx-background-color: -q-accent-color;
+    -fx-opacity: 0.25;
+    -fx-background-radius: 12px;
+}
+.q-snap-preview-border {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-q-accent-color, -20%);
+    -fx-border-width: 2.5px;
+    -fx-border-radius: 12px;
+    -fx-opacity: 0.85;
+}
 
 /* default QButton */
 .q-button-default {
