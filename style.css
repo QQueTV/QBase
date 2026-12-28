@@ -12,7 +12,6 @@
     -q-accent-color-3: #fb9494;                     /* danger / close red */
     -q-compact-color: #b3b1ac;                      /* compact / secondary grey */
     -q-banner-color: derive(-q-accent-color, -20%); /* toolbar & section banners */
-    -q-changelog-fixed-color: #f0c75e;              /* changelog "Fixed" category pill */
 
     /* text & borders */
     -q-text-color: #222222;
@@ -682,29 +681,10 @@
     -fx-padding: 14px 18px;
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.22), 6, 0, 0, 2);
 }
-.q-changelog-category-pill {
-    -fx-background-color: -q-compact-color;
-    -fx-border-color: -q-border-color;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-background-insets: 0.5px;
-    -fx-padding: 2px 10px;
-    -fx-font-size: 13px;
+.q-changelog-heading {
+    -fx-font-size: 18px;
     -fx-font-weight: bold;
     -fx-text-fill: -q-text-color;
-}
-.q-changelog-category-added {
-    -fx-background-color: -q-accent-color-2;
-}
-.q-changelog-category-changed {
-    -fx-background-color: -q-accent-color;
-}
-.q-changelog-category-fixed {
-    -fx-background-color: -q-changelog-fixed-color;
-}
-.q-changelog-category-removed {
-    -fx-background-color: -q-accent-color-3;
 }
 .q-changelog-bullet {
     -fx-font-size: 14px;
