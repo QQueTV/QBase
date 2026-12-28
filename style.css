@@ -12,6 +12,7 @@
     -q-accent-color-3: #fb9494;                     /* danger / close red */
     -q-compact-color: #b3b1ac;                      /* compact / secondary grey */
     -q-banner-color: derive(-q-accent-color, -20%); /* toolbar & section banners */
+    -q-changelog-fixed-color: #f0c75e;              /* changelog "Fixed" category pill */
 
     /* text & borders */
     -q-text-color: #222222;
@@ -372,6 +373,77 @@
     -fx-cursor: hand;
 }
 
+/* compact QDropDownMenu */
+.q-dropdown-menu-compact {
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0.5px;
+    -fx-background-color: -q-compact-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 4, 0, 0, 2);
+}
+.q-dropdown-menu-compact:hover {
+    -fx-background-color: derive(-q-compact-color, 14%);
+    -fx-cursor: hand;
+}
+.q-dropdown-menu-compact:pressed {
+    -fx-background-color: derive(-q-compact-color, -20%);
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.45), 14, 0, 0, -1);
+}
+.q-dropdown-menu-compact:showing {
+    -fx-background-color: derive(-q-compact-color, -20%);
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.45), 14, 0, 0, -1);
+}
+.q-dropdown-menu-compact:showing:hover {
+    -fx-background-color: derive(-q-compact-color, -14%);
+    -fx-cursor: hand;
+}
+.q-dropdown-menu-compact > .list-cell {
+    -fx-padding: 5px 10px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+    -fx-background-color: transparent;
+}
+.q-dropdown-menu-compact > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0px 10px 0px 0px;
+}
+.q-dropdown-menu-compact > .arrow-button > .arrow {
+    -fx-background-color: -q-text-color;
+}
+.q-dropdown-menu-compact .list-view {
+    -fx-background-color: -q-compact-color;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0.5px;
+    -fx-padding: 4px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.35), 8, 0, 0, 4);
+}
+.q-dropdown-menu-compact .list-view .list-cell {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+    -fx-padding: 4px 10px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+}
+.q-dropdown-menu-compact .list-view .list-cell:filled:hover {
+    -fx-background-color: derive(-q-compact-color, 14%);
+    -fx-cursor: hand;
+}
+.q-dropdown-menu-compact .list-view .list-cell:filled:selected {
+    -fx-background-color: derive(-q-compact-color, -20%);
+    -fx-text-fill: -q-toggled-border-color;
+}
+.q-dropdown-menu-compact .list-view .list-cell:filled:selected:hover {
+    -fx-background-color: derive(-q-compact-color, -14%);
+    -fx-cursor: hand;
+}
+
 /* default QScrollBar (not a java object) */
 .scroll-bar {
     -fx-background-color: transparent;
@@ -552,6 +624,102 @@
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-text-fill: -q-text-color;
+}
+
+/* QChangelog */
+.q-changelog-banner {
+    -fx-background-color: -q-banner-color;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 1px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 18px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.28), 6, 0, 0, 2);
+}
+.q-changelog-banner-title {
+    -fx-text-fill: -q-light-text-color;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.85), 3, 0, 0, 1.5);
+}
+.q-changelog-release-header {
+    -fx-padding: 2px 4px 2px 4px;
+}
+.q-changelog-version-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+}
+.q-changelog-current-pill {
+    -fx-background-color: -q-accent-color-2;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0.5px;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+}
+.q-changelog-date {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: derive(-q-text-color, 35%);
+}
+.q-changelog-summary {
+    -fx-font-size: 14px;
+    -fx-text-fill: derive(-q-text-color, 15%);
+}
+.q-changelog-section {
+    -fx-background-color: -q-surface-color;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 1px;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-padding: 14px 18px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.22), 6, 0, 0, 2);
+}
+.q-changelog-category-pill {
+    -fx-background-color: -q-compact-color;
+    -fx-border-color: -q-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0.5px;
+    -fx-padding: 2px 10px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -q-text-color;
+}
+.q-changelog-category-added {
+    -fx-background-color: -q-accent-color-2;
+}
+.q-changelog-category-changed {
+    -fx-background-color: -q-accent-color;
+}
+.q-changelog-category-fixed {
+    -fx-background-color: -q-changelog-fixed-color;
+}
+.q-changelog-category-removed {
+    -fx-background-color: -q-accent-color-3;
+}
+.q-changelog-bullet {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: derive(-q-text-color, 25%);
+}
+.q-changelog-item {
+    -fx-font-size: 14px;
+    -fx-text-fill: -q-text-color;
+}
+.q-changelog-empty {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: derive(-q-text-color, 35%);
+    -fx-padding: 20px 10px;
 }
 
 /* default QListView */
