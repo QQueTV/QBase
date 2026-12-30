@@ -575,7 +575,8 @@
     -fx-border-radius: 12px;
 }
 .q-content-box-scroll {
-    -fx-background: transparent;
+    -fx-background: -q-recessed-color;
+    -fx-text-background-color: -q-text-color;
     -fx-background-color: transparent;
     -fx-border-color: transparent;
     -fx-padding: 0;
